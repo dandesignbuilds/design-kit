@@ -1,0 +1,56 @@
+# Design kit
+
+A way of working for a designer who builds with Claude Code: the AI drafts, the
+owner decides, and nothing is built until the owner says "build". It is a set of
+Markdown files, so it works with any stack.
+
+## What is in here
+
+| File | What it is |
+|---|---|
+| `HOW-IT-WORKS.md` | The model: two layers, seven phases, rules, components, checks. Read first. |
+| `SETUP-PROMPTS.md` | Prompts to paste into Claude Code, in order, to set up a new project. |
+| `skill/design-rules/` | The general skill: workflow, rules with "Pass if" checks, component method, check budget, saved prompts. Copy into a project. |
+| `templates/` | Short starting files: the AGENTS block, `DESIGN`, `product`, decision, check ledger, and `evidence/` (rule history, decisions log, case study, audit report). Headings and questions only, no values. |
+| `EXAMPLE.md` | What a set-up project looks like, structure only. |
+| `CHANGELOG.md` | Versions and what changed. |
+
+Templates hold questions, not values. The setup prompts have Claude interview you
+and fill them in. There is no library template: Claude builds the first library
+page from your project's own tokens.
+
+## Quickstart (about 15 minutes)
+
+1. In the new project, copy `skill/design-rules/` to `.claude/skills/design-rules/`.
+2. Open Claude Code in the project.
+3. Run the prompts in `SETUP-PROMPTS.md`, 0 to 7, one at a time.
+4. Run prompt 8 to draft your first screen.
+
+Fill first: `DESIGN.md` (colors, type, shape) and the primary action. Leave empty:
+the library and decisions; they grow through use.
+
+## Rules of use
+
+- **The skill is read-only inside a project.** Project facts go in `DESIGN.md`,
+  `product.md` and `design/`. A general change goes to this repo, with a version.
+- **Never copy values from another project's design files.** Ask the owner.
+- **Only the word "build" starts a build.** A pick, a question, a correction is not.
+- Record the kit version at the top of the project's `DESIGN.md`.
+
+## Changing a rule
+
+A rule that fails is not worked around: name it, say why, propose the change to the
+owner. After approval edit the topic file and `rules/INDEX.md`. If the change is
+general, make it here and bump the version.
+
+## First run: please report back
+
+This kit has not yet been run on a real project. After the first one, note in
+`CHANGELOG.md` (as the next version): which prompt was unclear, which question was
+missing, which rule did not fit, which folder or file was not needed. That feedback
+is the test.
+
+## Updating a project's copy
+
+Replace `.claude/skills/design-rules/` with the new version's `skill/design-rules/`,
+read the changelog, and update the version noted in `DESIGN.md`.
