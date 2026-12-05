@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0 (untested on a real project)
+
+For projects with no design yet, and tools that make the rules run on their own.
+
+- Added `skill/design-rules/starter.md`: stages (seed, sprout, rooted), the flow from
+  three free directions to a system extracted from the picked draft, statuses
+  (provisional, settled, ratified), the system sheet, and rules by stage. No
+  templates: the files are generated per project from a small fixed contract.
+- `rules/INDEX.md`: the Status column became **From** (seed, sprout, rooted).
+- `components.md`: sections 4b (before the system exists) and 4c (the system sheet).
+- `commands.md`: when to offer the builder a slash command, one line, once per reason.
+- `scripts/`: `check-raw-values.mjs` (S1, T1), `contrast.mjs` (E4, T2) and `gate.mjs`
+  (hooks: the build gate blocks UI edits until the owner says build; a session-start line).
+- New saved prompts: Start a design, Ratify. New setup prompt: 0b.
+- T1 clarified: sizes are even whole numbers; the 4px grid is for line heights and spacing.
+- Gate wording: "build" with "final" builds what needs no answer and holds the rest;
+  "build" with no draft draws a recommendation and an alternative first.
+- Tested by blind dry runs on two made-up projects (a phone swim-forecast app and a
+  dense desktop bookkeeping tool) and a short run of the ratify step. **Not yet run on
+  a real project.** The hooks were tested by calling the script, not in a live session.
+
 ## 0.2.0 (untested)
 
 - Added `templates/`: AGENTS design block, `DESIGN`, `product`, decision, check

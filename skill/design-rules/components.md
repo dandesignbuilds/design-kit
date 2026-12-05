@@ -78,6 +78,32 @@ a **token map**:
 - **Compare components first,** by job, atoms first; mark hand-drawn parts that have a component.
 - Write the audit table and the token map to `AUDIT.md`, then stop. Building waits for "build".
 
+## 4b. Before the system exists
+
+At stage seed or sprout (`starter.md`) the library is empty or small, so **New** is
+the expected verdict. The audit asks instead whether a part earns a token or a
+component by the **rule of two**: it needs a use on a second screen. Until then it
+is **One-off**, listed in the library's "Duplicates and gaps" section as a candidate. Values in the
+project are `provisional`, then `settled` by use on two screens, and `ratified` only
+when the owner approves the system sheet (section 4c).
+
+Moving identical rules from a screen's file into a shared one is not a change to a
+built component.
+
+## 4c. The system sheet
+
+One page, in `design/system/sheet.html`, built when the owner asks to ratify or when
+three screens exist. It shows, in both themes, the project's values and parts **as
+they look**, not as a list of names: the color roles with their text-on-surface
+pairs, the type scale with a sample line each, radii, spacing steps, and the atoms
+and molecules in their main states. Organisms and pages, which are whole screen
+sections, are listed with a link to the screen that shows them. Show the two themes
+side by side or with a toggle. Each entry carries its status (provisional, settled,
+ratified). Unresolved contradictions come first, each with its options. It ends
+with one question: "Make this the system?" Anything the owner wants changed is fixed
+in the code and on the sheet first. The sheet is a view of the project, so it is
+rebuilt (a small generator script is fine), never edited by hand.
+
 ## 5. Adding a component
 
 After the owner approves the audit and says "build":

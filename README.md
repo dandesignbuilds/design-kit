@@ -10,7 +10,7 @@ Markdown files, so it works with any stack.
 |---|---|
 | `HOW-IT-WORKS.md` | The model: two layers, seven phases, rules, components, checks. Read first. |
 | `SETUP-PROMPTS.md` | Prompts to paste into Claude Code, in order, to set up a new project. |
-| `skill/design-rules/` | The general skill: workflow, rules with "Pass if" checks, component method, check budget, saved prompts. Copy into a project. |
+| `skill/design-rules/` | The general skill: workflow, rules with "Pass if" checks, component method, check budget, saved prompts, `starter.md` (a project with no design yet), `commands.md` (when to suggest a slash command) and `scripts/` (raw-value and contrast checks, the build-gate hooks). Copy into a project. |
 | `templates/` | Short starting files: the AGENTS block, `DESIGN`, `product`, decision, check ledger, and `evidence/` (rule history, decisions log, case study, audit report). Headings and questions only, no values. |
 | `EXAMPLE.md` | What a set-up project looks like, structure only. |
 | `CHANGELOG.md` | Versions and what changed. |
@@ -20,6 +20,9 @@ and fill them in. There is no library template: Claude builds the first library
 page from your project's own tokens.
 
 ## Quickstart (about 15 minutes)
+
+No design yet? Use prompt 0b in `SETUP-PROMPTS.md` in place of prompts 2 and 3; the
+system grows from your first picked draft (`skill/design-rules/starter.md`).
 
 1. In the new project, copy `skill/design-rules/` to `.claude/skills/design-rules/`.
 2. Open Claude Code in the project.
