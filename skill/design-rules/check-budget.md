@@ -35,6 +35,11 @@ How to fill it from the work done:
   component and its users), **L** (several screens or the full app). Ask the owner
   before any L.
 
+At stage seed or sprout (`starter.md`) use tiers 0 and 1 only; a full check
+starts at rooted. Tier 0 is whatever the project has (type check, lint) plus
+`scripts/check-raw-values.mjs` from sprout on. At those stages the points table in section 3 is advisory:
+log changes if a ledger exists, but don't treat a threshold as "full check now".
+
 ## 2. Depth tiers
 
 Use the lowest tier that answers the question.

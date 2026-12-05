@@ -22,6 +22,18 @@ present. Confirm in five lines: who "the owner" is, the seven phases, what count
 as a go-ahead to build, and where project files go. Don't change anything yet.
 ```
 
+## 0b. No design yet (use instead of 2 and 3)
+
+```
+Read .claude/skills/design-rules/starter.md. This project has no design yet. Start a
+design for <what it is, who uses it, any hard constraints>. Follow the starter flow:
+three directions that differ in kind, one odd, in design/<topic>/. Write nothing to
+DESIGN.md beyond the stage line and "Not yet decided", and don't build.
+```
+
+After you pick, the AI extracts `DESIGN.md` from your pick. Run prompts 1, 4 and 5 as
+usual; skip 6 until a second screen needs a shared part.
+
 ## 1. Agent file
 
 ```

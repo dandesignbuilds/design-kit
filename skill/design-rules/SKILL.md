@@ -15,6 +15,16 @@ General (the same in every project):
 - `components.md`: atomic levels, draft freedom, the audit of a picked draft, adding a component, outside designs.
 - `check-budget.md`: checks cost tokens, so they are planned; tiers and the ledger.
 - `prompts.md`: the saved requests.
+- `scripts/`: `check-raw-values.mjs` (the tier 0 check for S1 and T1), `contrast.mjs`
+  (colour pairs for E4 and T2) and `gate.mjs`
+  (hooks that enforce the build gate and print the first line of a session). See
+  `scripts/README.md`.
+- `commands.md`: when to offer the builder a slash command (`/compact`, `/rewind`,
+  `/code-review`, `/ship` and so on), in one line, once per reason.
+- `starter.md`: for a project with no design yet. The stages (seed, sprout,
+  rooted), how a system is extracted from picked drafts, and what each stage
+  requires. **Read it first when `DESIGN.md` is missing or its stage line isn't
+  rooted.**
 
 The project's own (a project fills these in):
 
@@ -31,7 +41,8 @@ When a general file and a project file disagree, stop and ask.
 1. **Draft.** List every state first (empty, loading, working, done, failed,
    needs you, long text, phone width, both themes). Read the component library,
    then draft in `design/<topic>/`: two or three named options on one page, both
-   themes, real-length data. Start from the system, not limited by it. Never
+   themes, real-length data. Start from the system, not limited by it. Where
+   there is no system yet (stage seed), start from nothing: `starter.md`. Never
    change `src/`. Stop.
 2. **Decide.** The owner picks, mixes or corrects. Combine exactly the named
    parts, change only what was asked, say if parts conflict. Answer questions
@@ -39,8 +50,14 @@ When a general file and a project file disagree, stop and ask.
 3. **Audit.** When the owner names the final draft (or brings a design from
    outside), check every element against the library (`components.md`,
    sections 4 and 4a). Write `design/<topic>/AUDIT.md` and ask about each new or
-   changed part.
-4. **Gate.** Build only when the owner says "build" in so many words.
+   changed part. (Before the system is rooted, a short audit and "build" may be
+   the answer: `starter.md`, section 6.)
+4. **Gate.** Build only when the owner says "build" in so many words. If "build"
+   comes with "final", write the audit, build the parts that need no answer, and
+   hold the rest. If "build" comes with no pick after a round with options, ask which.
+   If it comes with no draft at all, draw one recommended option and one alternative,
+   audit, then build.
+   With no system yet, `starter.md` section 6 says when the audit may be short.
 5. **Build.** Only what was approved, bottom-up (atoms first). Fix a cause
    everywhere it shows, not only where it was seen. Afterwards list anything
    that came out different from the draft.

@@ -4,12 +4,13 @@ One scale, readable small text, text that grows. Checked against IBM Carbon,
 Material 3 and WCAG; the differences are noted.
 
 ### T1. One scale, few sizes per screen
-Every size comes from one scale: few steps, all even, on a 4px grid, with line heights in multiples of 4. A one-off size is a missing step: add it to the scale, or use the nearest one. A screen uses at most seven sizes, open overlays included. App-wide parts shown on every screen (a side rail, a toolbar) are checked as their own surface. Logos and wordmarks are artwork, not text, and are not counted. Change weight or color before adding a size.
+Every size comes from one scale: few steps, every size an even whole number (no fractions). The 4px grid applies to line heights and spacing: line heights are multiples of 4. A one-off size is a missing step: add it to the scale, or use the nearest one. A screen uses at most seven sizes, open overlays included. App-wide parts shown on every screen (a rail, a dock) are checked as their own surface. Logos and wordmarks are artwork, not text, and are not counted. Change weight or color before adding a size.
 
 - **Pass if:** every font size and line height in the code is a scale token, and no screen, in any of its states, shows more than seven sizes.
 - **Check:** script on the code; script page by page, with panels open.
 - **Why:** without a scale every new screen invents its own sizes and the product stops looking like one thing. Each extra size is one more level to decode; weight and color can do the rest.
 - **Sources:** Carbon, Zebra and Shoptet all build on a 4px unit with no fractional values.
+- **Changed 5 Dec 2026:** the text said sizes sit "on a 4px grid", and two dry runs could not tell whether that meant font sizes (14 and 22 are even but off the grid) or only line heights. Sizes are now even whole numbers; the 4px grid is for line heights and spacing.
 
 ### T2. Small text stays readable
 Size has a floor set by the text's job, weight rises as size falls, and small text never uses the faintest color.

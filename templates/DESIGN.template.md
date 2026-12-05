@@ -1,7 +1,8 @@
 ---
 version: alpha
 name: <product name>
-kit: <design kit version, e.g. 0.2.0>
+kit: <design kit version, e.g. 0.3.0>
+stage: <seed, sprout or rooted: rooted if the project already has a design; see starter.md>
 description: >-
   <Two sentences: the product's character and what it is for. The rules that
   apply to any product live in .claude/skills/design-rules.>

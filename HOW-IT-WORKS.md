@@ -20,6 +20,13 @@ Why: if a project fact leaks into the general layer, the kit stops being reusabl
 if a general rule is edited inside one project, projects drift apart. When a general
 file and a project file disagree, stop and ask the owner.
 
+## No design yet
+
+A project with no design starts at stage **seed**: the same seven phases, but nothing
+constrains the first drafts. The system is extracted from the draft the owner picks,
+settles by use on two screens, and is approved once on a system sheet. See
+`skill/design-rules/starter.md`.
+
 ## The seven phases
 
 1. **Draft.** List every state first (empty, loading, working, done, failed, needs

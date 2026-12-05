@@ -3,6 +3,24 @@
 The requests that repeat in this project, and what each one asks for. The skill's
 steps (SKILL.md) still apply to all of them.
 
+## Start a design
+> Start a design for [what it is].
+
+For a project with no design (`starter.md`). Ask at most three questions, then
+draft three directions that differ in kind, one deliberately odd, on one page.
+Write nothing to `DESIGN.md` beyond the stage line and "Not yet decided" (and a short
+`product.md`), and don't build. After the owner picks (a mix is drawn and confirmed first), extract the seed:
+write `DESIGN.md` with only the values the pick used, marked `provisional`.
+
+## Ratify
+> Ratify.
+
+Build the system sheet (`components.md`, section 4c): the colors, type, radii,
+spacing and parts as they look, with their status. Ask one question: "Make this the
+system?" On yes, everything becomes `ratified`; with three screens built, set
+`Stage: rooted`. With fewer screens, ratify only what the owner names. Nothing is
+shown or asked after each build; `settled` is set by the agent from use.
+
 ## Draft
 > Draft [screen or component]. Find every state first. Don't build.
 
