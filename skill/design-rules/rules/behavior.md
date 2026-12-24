@@ -49,4 +49,4 @@ Nothing goes out without the person's say. Each generated part can be made or re
 
 - **Pass if:** no action that sends or changes something outside the product happens without the person, and each such action can be undone or is clearly final.
 - **Check:** eye, on every AI action.
-- **Why:** what goes out carries the person's name. A mistake costs a real chance, so the machine can draft but never decide or send.
+- **Why:** what goes out carries the person's name, and a mistake can't be taken back. The machine can draft but never decide or send.
