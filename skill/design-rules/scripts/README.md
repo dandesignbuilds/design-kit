@@ -1,6 +1,6 @@
 # Scripts
 
-Two small tools that make rules run on their own. Neither names a project; copy the
+Three small tools that make rules run on their own. Neither names a project; copy the
 `scripts/` folder with the rest of the skill.
 
 ## check-raw-values.mjs (tier 0, rules S1 and T1)
@@ -22,8 +22,6 @@ node .claude/skills/design-rules/scripts/check-raw-values.mjs --src src --tokens
   stays an eye check.
 - **Scan the product's source (`src/`), not draft pages.** Drafts carry their own values
   and scaffolding colors, so nearly everything in them is flagged.
-- A custom property declaration (`--name: value`, also inside a one-line block) is a
-  definition and is skipped.
 - **Not caught:** border and outline widths, grid and rem dimensions, SVG attribute
   sizes, and markup built in JavaScript.
 
@@ -38,8 +36,7 @@ node .claude/skills/design-rules/scripts/contrast.mjs --pairs pairs.json
 
 `pairs.json` is a list of `{ "name", "fg", "bg", "min" }`, written from the project's
 role tokens, once per theme. `min` is 4.5 for text and 3 for large text and UI parts.
-Exit 1 when a pair is below its minimum. In the second dry run, two selected-row
-colors came out at 4.48 and 4.34 by hand; this makes that a check anyone can run.
+Exit 1 when a pair is below its minimum.
 
 At stage seed it is not run (nothing is a token yet). From sprout it is the first
 thing tier 0 runs, and its findings are proposed additions, not failures, until the
@@ -48,7 +45,7 @@ scale is settled (`starter.md`).
 ## gate.mjs (the build gate and the first line of a session)
 
 Three hooks that turn "no change to `src/` until the owner says build" from a request
-into a block. Add to the project's `.claude/settings.json` (this project already has it):
+into a block. Add to the project's `.claude/settings.json`:
 
 ```json
 {
@@ -62,14 +59,26 @@ into a block. Add to the project's `.claude/settings.json` (this project already
 
 and add `.claude/.build-gate` to `.gitignore`.
 
-- **Opens** when the owner's message contains "build" or "fix" (not inside a question).
+- **Opens** when a sentence in the owner's message tells the agent to build or fix: "build",
+  "Build B.", "Looks good, build option A". It stays closed on a question ("build it?",
+  "what would you build first"), a negation ("don't build yet") or a delay ("build it later").
 - **Closes** at session start and on "draft", "audit", "start a design", "mix" or "ratify".
 - **Blocks** edits to css, scss, tsx, jsx, html, vue and svelte files under `src/` while closed.
   Logic files (ts, js) and everything outside `src/` stay free, so drafts and notes are never blocked.
-- **Limits:** a shell command that writes a file isn't seen; the match is a word search, so
-  "build" inside a longer message opens it. The agent can't open it for itself: only the
-  prompt hook writes the gate file.
+- **Limits:** a shell command that writes a file isn't seen. When in doubt it stays closed,
+  so a polite "Can you build it" doesn't open it; say "build" as an instruction. The agent
+  can't open it for itself: only the prompt hook writes the gate file.
 - Change `SRC_DIRS` and `VISUAL` at the top of the script for a project with another layout.
 - **Session start** prints the stage, the owed checks and a command that helps now.
 
 If a hook misbehaves, remove its block from `settings.json`; nothing else depends on it.
+
+## Tests
+
+```
+node --test .claude/skills/design-rules/scripts/gate.test.mjs
+```
+
+`gate.test.mjs` holds the messages the gate must open on and the ones it must not,
+and checks that an edit under `src/` is blocked while the gate is closed. No packages
+needed: it uses Node's built-in test runner.
