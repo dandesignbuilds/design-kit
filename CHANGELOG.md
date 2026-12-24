@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2
+
+- Fixed the build gate: it opened on any message with "build" in it, including
+  "don't build yet". It now opens only on an instruction to build or fix, and stays
+  closed on questions, negations and delays.
+- Added `scripts/gate.test.mjs` (Node's built-in test runner, no packages).
+- Shorter `HOW-IT-WORKS.md` and README; removed a duplicate and two leftover lines
+  from `scripts/README.md`; made the reason behind B7 product-neutral.
+
 ## 0.3.1
 
 - Added an MIT licence.

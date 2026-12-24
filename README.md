@@ -1,8 +1,8 @@
 # Design kit
 
 A way of working for a designer who builds with Claude Code: the AI drafts, the
-owner decides, and nothing is built until the owner says "build". It is a set of
-Markdown files, so it works with any stack.
+owner decides, and nothing is built until the owner says "build". Markdown files
+plus three small scripts, so it works with any stack.
 
 ## What is in here
 
@@ -15,9 +15,8 @@ Markdown files, so it works with any stack.
 | `EXAMPLE.md` | What a set-up project looks like, structure only. |
 | `CHANGELOG.md` | Versions and what changed. |
 
-Templates hold questions, not values. The setup prompts have Claude interview you
-and fill them in. There is no library template: Claude builds the first library
-page from your project's own tokens.
+Templates hold questions, not values: the setup prompts have Claude interview you
+and fill them in. Claude builds the first library page from your own tokens.
 
 ## Quickstart (about 15 minutes)
 
@@ -29,8 +28,8 @@ system grows from your first picked draft (`skill/design-rules/starter.md`).
 3. Run the prompts in `SETUP-PROMPTS.md`, 0 to 7, one at a time.
 4. Run prompt 8 to draft your first screen.
 
-Fill first: `DESIGN.md` (colors, type, shape) and the primary action. Leave empty:
-the library and decisions; they grow through use.
+Fill first: `DESIGN.md` and the primary action. The library and decisions grow
+through use.
 
 ## Rules of use
 
@@ -42,9 +41,15 @@ the library and decisions; they grow through use.
 
 ## Changing a rule
 
-A rule that fails is not worked around: name it, say why, propose the change to the
-owner. After approval edit the topic file and `rules/INDEX.md`. If the change is
-general, make it here and bump the version.
+Don't work around a rule that fails: name it, say why, and propose the change to the
+owner. After approval, edit the topic file and `rules/INDEX.md`; a general change
+goes here, with a new version.
+
+## Tests
+
+`node --test skill/design-rules/scripts/gate.test.mjs` checks that the build gate
+opens on "build" and stays closed on "don't build yet", "build it?" or "build it
+later".
 
 ## Where it comes from
 
