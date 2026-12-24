@@ -40,7 +40,7 @@ Work areas fill the height they have. An empty area says what goes there, or off
 ### L6. One state at a time
 A component shows one situation. When the situation changes, the component changes with it.
 
-- **Pass if:** no component shows actions for two situations at once, such as applying and skipping.
+- **Pass if:** no component shows actions for two situations at once, such as approving and rejecting.
 - **Check:** eye.
 - **Why:** two situations on one panel make people work out which one is true now.
 

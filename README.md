@@ -46,14 +46,24 @@ A rule that fails is not worked around: name it, say why, propose the change to 
 owner. After approval edit the topic file and `rules/INDEX.md`. If the change is
 general, make it here and bump the version.
 
-## First run: please report back
+## Where it comes from
 
-This kit has not yet been run on a real project. After the first one, note in
-`CHANGELOG.md` (as the next version): which prompt was unclear, which question was
-missing, which rule did not fit, which folder or file was not needed. That feedback
-is the test.
+Version 0.1.0 was taken from the design workflow of a working project that I
+designed and built with Claude Code. Versions 0.2.0 and 0.3.0 add the templates and a
+starter flow for projects with no design; those have been tried on made-up projects,
+not yet on a new real one.
+
+## Report back
+
+After you use the kit on a project, note in `CHANGELOG.md` (as the next version):
+which prompt was unclear, which question was missing, which rule did not fit, which
+folder or file was not needed.
 
 ## Updating a project's copy
 
 Replace `.claude/skills/design-rules/` with the new version's `skill/design-rules/`,
 read the changelog, and update the version noted in `DESIGN.md`.
+
+## License
+
+MIT. See `LICENSE`.

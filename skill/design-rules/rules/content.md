@@ -21,7 +21,7 @@ Every count matches what is listed, every sort matches its label, and progress m
 
 - **Pass if:** a test with known data gives the same numbers as the screen.
 - **Check:** script.
-- **Why:** the product only works if people trust what it reads for them. One wrong count makes them doubt every score.
+- **Why:** people act on what the screen tells them. One wrong count makes them doubt every other number.
 
 ### C4. One control per decision, and the choice updates everything
 - **Pass if:** each decision can be made in one place, and every view that depends on it changes at once.

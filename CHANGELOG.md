@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Added an MIT licence.
+- README: says where the kit comes from and how to report back.
+
 ## 0.3.0 (untested on a real project)
 
 For projects with no design yet, and tools that make the rules run on their own.
